@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Accessibility Review</title>
+  </head>
+  <body>
+    <header>
+      <h1>Home</h1>
+      <p>Explore our web development services</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>About Us</h2>
+        <p>
+          We support learners as they develop pratical technology and software
+          development skills
+        </p>
+
+        <figure>
+          <img
+            src="images/team.jpg"
+            alt="Mentorship team members collaborating on a project"
+            width="313"
+            height="209"
+          />
+          <figcaption>
+            Members of the mentorship team working together.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Login</h2>
+        <!-- A native button is for an action. 
+         A real login action needs a handler or backend. -->
+        <button type="button" onclick="login()">Login</button>
+      </section>
+
+      <section>
+        <h2>Contact Information</h2>
+        <form action="/contact" method="post">
+         <div>
+            <label for="application-name">Full Name:</label>
+            <input
+              type="text"
+              id="application-name"
+              name="full_name"
+              autocomplete="name"
+              required
+            />
+          </p>
+        </div>
+          <button type="submit">Send information</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Our Services</h2>
+        <p>
+          Find out more about the support we provide.
+          <a href="/services">Explore our web development services</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Original and Repaired Markup</h2>
+        <table>
+          <caption>
+            Comparison of inaccessible and improved HTML
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Original markup</th>
+              <th scope="col">Repaired markup</th>
+              <th scope="col">Improvement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>div onclick="login()"</td>
+              <td>button type="button"</td>
+              <td>Native button semantics and keyboard operation.</td>
+            </tr>
+            <tr>
+              <td>div class="heading"</td>
+              <td>h2</td>
+              <td>Creates a meaningful heading in the document outline.</td>
+            </tr>
+            <tr>
+              <td>img without alt</td>
+              <td>img with descriptive alt</td>
+              <td>provides an image description to screen readers.</td>
+            </tr>
+            <tr>
+              <td>Unlabelled text input</td>
+              <td>label with matching for and id</td>
+              <td>Gives the form field an accessible name.</td>
+            </tr>
+            <tr>
+              <td>Link text: Click here</td>
+              <td>Explore our services</td>
+              <td>Explains the link destination.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Accessibility Explanations</h2>
+        <h3>1. Native button</h3>
+        <p>
+          A button is designed for actions. Keyboard users can reach it with Tab
+          and activate it with Enter or Space. Screen readers announce it as a
+          button. A div does not provide this behaviour automatically
+        </p>
+
+        <h3>2. Logical heading hierarchy</h3>
+        <p>
+          The h1 identifies the main page topic. The h2 elements identify major
+          sections, and h3 elements identify subsections. Screen-reader users
+          can navigate by headings and understand how the content is organised.
+        </p>
+
+        <h3>3. Image alternative text</h3>
+        <p>
+          The alt text describes the meaningful team image. If an image is
+          purely decorative, use alt="" so screen readers can skip it.
+        </p>
+
+        <h3>4. Explicit form label</h3>
+        <p>
+          The label's for attribute matches the input's id. Clicking the label
+          focuses the input, and screen readers can announce what information is
+          expected.
+        </p>
+
+        <h3>5. Meaningful link text</h3>
+        <p>
+          Explore our services explains where the link goes. This helps
+          screen-reader users who browse a list of links and users who scan the
+          page visually.
+        </p>
+
+        <h3>6. Document Language</h3>
+        <p>
+          The lang="en" attribute identifies English as the page language.
+          Screen readers can use the correct pronunciation rules.
+        </p>
+      </section>
+
+      <section>
+        <h2>MDN HTML Accessibility Exercises: Lessons</h2>
+        <ol>
+          <li>
+            Semantic HTML matters. Headings, paragraphs, lists and buttons
+            communicate their purpose to browsers and assistive technologies.
+          </li>
+          <li>
+            Form controls need labels. A label connected using for an id makes a
+            field easier to identify and select.
+          </li>
+          <li>
+            Link text should describe its destination. Vague phrases such as
+            "click here" are less useful when links are read out of context.
+          </li>
+          <li>
+            Images need appropriate alternative text. Informative images need
+            useful descriptions, while decorative images should use alt="".
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 HTML Accessibility Review.</p>
+    </footer>
+  </body>
+</html>
